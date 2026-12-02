@@ -1,0 +1,300 @@
+/* ---------- Layout ---------- */
+.container {
+  max-width: calc(100vw - 100px);
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+/* ---------- Header ---------- */
+.header {
+  background: linear-gradient(135deg, #1b7d56, #0b533c);
+  color: #fff;
+  padding: 14px 12px;
+  text-align: center;
+}
+.header h1 { font-size: 1.8rem; }
+.header p  { opacity: 0.85; margin-top: 4px; }
+
+/* ---------- Summary cards ---------- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.summary-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-left: 5px solid var(--primary);
+}
+.summary-card.success { border-left-color: var(--success); }
+.summary-card.warning { border-left-color: var(--warning); }
+.summary-card.danger  { border-left-color: var(--danger); }
+.card-icon  { font-size: 2rem; }
+.card-icon-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.card-title { color: var(--muted); font-size: 0.85rem; }
+.card-value { font-size: 1.7rem; }
+
+
+/* ---------- Charts ---------- */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.chart-card {
+  min-width: 0;
+  width: 100%;
+  padding: 20px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-card h3 {
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+.chart-scroll {
+  width: 100%;
+  max-height: 420px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+
+/* ---------- Leaderboard ---------- */
+.leaderboard {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.leaderboard h2 { font-size: 1.1rem; margin-bottom: 12px; }
+.leaderboard ol { padding-left: 20px; }
+.leaderboard li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.leaderboard li:last-child { border-bottom: none; }
+
+/* ---------- Records section ---------- */
+.records {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.student-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+/* Filter bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.filter-bar input,
+.filter-bar select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fff;
+}
+.filter-bar input { flex: 1; min-width: 220px; }
+.filter-bar input:focus,
+.filter-bar select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Table */
+.table-wrap { overflow-x: auto; }
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.student-table th,
+.student-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.student-table th {
+  background: var(--primary-soft);
+  color: var(--primary);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.student-table tbody tr { cursor: pointer; transition: background 0.15s; }
+.student-table tbody tr:hover { background: #f9fafb; }
+.student-table tbody tr.at-risk-row { background: var(--danger-soft); }
+
+/* Status badges */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge.good    { background: var(--success-soft); color: var(--success); }
+.badge.average { background: var(--warning-soft); color: var(--warning); }
+.badge.risk    { background: var(--danger-soft);  color: var(--danger); }
+
+.empty { text-align: center; color: var(--muted); padding: 24px; }
+
+/* ---------- Student details panel ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 100;
+}
+.details-panel {
+  background: var(--surface);
+  width: min(420px, 100%);
+  height: 100%;
+  padding: 28px 24px;
+  overflow-y: auto;
+  position: relative;
+  animation: slideIn 0.25s ease;
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+}
+.muted { color: var(--muted); font-size: 0.9rem; }
+
+.details-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+.details-stats > div {
+  background: var(--primary-soft);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.details-panel h3 { margin: 16px 0 8px; font-size: 1rem; }
+.marks-list { list-style: none; }
+.marks-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.warning-banner {
+  margin-top: 20px;
+  padding: 12px 14px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.4rem; }
+  .details-stats { grid-template-columns: 1fr; }
+}
+
+.class-selector, .student-picker { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
+.class-selector select, .student-picker input { padding: 8px 12px; border: 1px solid #2e7d32; border-radius: 6px; }
+.student-picker input { min-width: 280px; }
+.tabs { display: flex; gap: 8px; margin: 16px 0; border-bottom: 2px solid #c8e6c9; }
+.tab { padding: 8px 20px; border: none; background: none; cursor: pointer; font-size: 1rem; }
+.tab.active { border-bottom: 3px solid #2e7d32; color: #2e7d32; font-weight: 600; }
+
+/* ---------- Clear (x) buttons ---------- */
+.field-with-clear { display: flex; align-items: center; gap: 4px; }
+.clear-btn {
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 0 6px;
+}
+.clear-btn:hover { color: var(--danger); }
+
+/* ---------- Chart extras ---------- */
+.chart-note { color: var(--muted); font-size: 0.85rem; margin-top: 8px; text-align: center; }
+.gauge-wrap { position: relative; }
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.gauge-center strong { font-size: 2rem; }
+.gauge-center span { color: var(--muted); font-size: 0.85rem; }
+.chart-tooltip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow);
+}
+
+/* The banner in StudentDetails uses .risk-banner; style it like .warning-banner */
+.risk-banner {
+  padding: 12px 14px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 8px;
+  font-weight: 600;
+}
